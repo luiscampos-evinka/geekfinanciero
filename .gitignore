@@ -4,3 +4,6 @@
 # Caché de Python de las herramientas.
 __pycache__/
 *.pyc
+
+# La cuenta de Cloudflare con la que se publica el API: no es parte del sitio.
+.wrangler/
