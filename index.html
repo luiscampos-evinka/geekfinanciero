@@ -61,7 +61,7 @@
   --inset:#f7f4ea;
   --ink:#1b1710;
   --ink-2:#5d5548;
-  --ink-3:#938b7c;
+  --ink-3:#6f6759;
   --rule:#e7e1d1;
   --rule-2:#cfc7b2;
   --brand:#00706a;
@@ -91,7 +91,7 @@
     --inset:#1b1e18;
     --ink:#f4f2ea;
     --ink-2:#b6b0a2;
-    --ink-3:#8b857a;
+    --ink-3:#979084;
     --rule:#282b23;
     --rule-2:#3d4137;
     --brand:#2fb3a4;
@@ -113,7 +113,7 @@
   --inset:#1b1e18;
   --ink:#f4f2ea;
   --ink-2:#b6b0a2;
-  --ink-3:#8b857a;
+  --ink-3:#979084;
   --rule:#282b23;
   --rule-2:#3d4137;
   --brand:#2fb3a4;
@@ -155,9 +155,9 @@ p{margin:0}
 .num{font-family:var(--ff-num);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 
 /* ---------- cabecera ---------- */
-.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.topbar .t{flex:1 1 400px;min-width:0}
-.marca{display:flex;align-items:center;gap:11px;margin-bottom:2px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.topbar .t{flex:1 0 100%;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.marca{display:flex;align-items:center;gap:11px}
 .marca svg{display:block;flex:0 0 auto}
 .marca .nombre{font-family:var(--ff-display);font-weight:600;font-size:1.12rem;letter-spacing:-.015em}
 .marca .nombre em{font-style:normal;color:var(--brand)}
@@ -209,6 +209,14 @@ dialog .dpie{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .cupon{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap}
 .cupon .field{flex:1 1 170px;max-width:230px}
 .topbar .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* En el celular, imprimir y cambiar el tema bajan al pie: lo primero es el crédito. */
+.angosto{display:none}
+@media (max-width:700px){
+  .topbar .ancho{display:none} .angosto{display:flex;gap:8px}
+  /* Con la sesión abierta, el correo y «Salir» ocupan su propia fila, de borde a borde. */
+  .topbar .tools:has(.correo:not([hidden])),.tools:has(.correo:not([hidden])) .cuenta{flex:1 0 100%;justify-content:space-between}
+  .cuenta .correo{max-width:none;min-width:0}
+}
 
 /* ---------- controles ---------- */
 button{
@@ -243,16 +251,16 @@ button.ghost:hover{background:var(--brand-soft)}
 }
 .seg>a:hover{color:var(--ink);background:var(--surface)}
 .seg>a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-.seg>a i{font-style:normal;font-size:.72rem;font-weight:600;opacity:.6}
-/* En móvil las cuatro herramientas van en rejilla 2x2: se ven todas y quedan parejas.
-   Solo esta barra — los demás .seg (moneda, tipo de entrada) siguen como estaban. */
+.seg i{font-style:normal;font-size:.72rem;font-weight:600;color:var(--ink-3)}
+/* En el celular los rótulos se acortan para que cada barra quepa en una fila: así los tres
+   datos y la cuota entran en la misma pantalla. */
+.seg.herramientas{align-self:flex-start}
+.corto{display:none}
 @media (max-width:600px){
-  /* minmax(0,1fr) y no 1fr: si no, la celda más larga se lleva más ancho y quedan disparejas. */
-  .seg.herramientas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-  .seg.herramientas label,.seg.herramientas>a{display:flex;align-items:center;
-    justify-content:center;text-align:center;flex-wrap:wrap;gap:0 6px}
-  /* El matiz baja siempre a su propia línea: si no, «gratis» se descuelga y «suscripción» no. */
-  .seg.herramientas>a i{flex-basis:100%}
+  .corto{display:inline} .largo,.seg.herramientas i{display:none}
+  .seg.herramientas{flex-wrap:nowrap;align-self:stretch}
+  .seg.herramientas label,.seg.herramientas>a,.paso .body>.seg label{
+    font-size:.82rem;padding-inline:clamp(3px,1.2vw,8px);white-space:nowrap;justify-content:center}
 }
 
 /* ---------- pasos ---------- */
@@ -269,6 +277,16 @@ button.ghost:hover{background:var(--brand-soft)}
 }
 .paso > header .t{min-width:0;display:flex;flex-direction:column;gap:3px}
 .paso > header .t .lede{font-size:.92rem}
+.paso > header .moneda{margin-left:auto;flex:0 0 auto}
+.cmp-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px}
+.cmp-cab .lede{grid-column:1/-1}
+@media (max-width:600px){
+  /* Título y moneda en una fila; la explicación, debajo y a todo el ancho. */
+  .paso > header:has(.moneda){flex-wrap:wrap;gap:10px 12px}
+  .paso > header:has(.moneda) .t{display:contents}
+  .paso > header:has(.moneda) h2{flex:1 1 0;align-self:center}
+  .paso > header:has(.moneda) .lede{order:1;flex-basis:100%}
+}
 .paso > .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:18px}
 .paso .sep{height:1px;background:var(--rule);margin:2px 0}
 
@@ -277,10 +295,12 @@ button.ghost:hover{background:var(--brand-soft)}
 .grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:700px){ .grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:430px){ .grid.c2,.grid.c3{grid-template-columns:1fr} }
+.grid > .doble{grid-column:span 2}
+@media (max-width:430px){ .grid.c2,.grid.c3{grid-template-columns:minmax(0,1fr)} .grid > .doble{grid-column:auto} }
 
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field > label{font-size:.85rem;font-weight:650;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.rotulo{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.field > label,.rotulo > label{font-size:.85rem;font-weight:650;color:var(--ink-2);display:flex;align-items:center;gap:6px}
 .field .hint{font-size:.78rem;color:var(--ink-3)}
 .inputwrap{position:relative;display:flex;align-items:center}
 .inputwrap .affix{position:absolute;font-size:.9rem;color:var(--ink-3);pointer-events:none;font-family:var(--ff-num)}
@@ -307,6 +327,10 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   border:1px solid var(--rule-2);background:transparent;color:var(--ink-3);
   font-size:.68rem;font-weight:800;line-height:1;display:grid;place-items:center;
 }
+/* El círculo es chico; el toque, no. */
+.ayuda,.pro .puntos button{position:relative}
+.ayuda::after{content:"";position:absolute;inset:-11px}
+.pro .puntos button::after{content:"";position:absolute;inset:-12px -3px}
 .ayuda:hover{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .ayuda[aria-expanded="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .nota{
@@ -315,18 +339,38 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 }
 .nota b{color:var(--ink)}
 
+/* ---------- la tasa típica, para quien no sabe la suya ---------- */
+.tipicas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.tipicas .k{font-size:.85rem;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px}
+@media (max-width:600px){ .chips{flex:1 0 100%;flex-wrap:nowrap} .chips button{flex:1 1 auto;padding-inline:6px} }
+.chips button:disabled{color:var(--ink-3);cursor:default}
+.chips button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tipicas .hint{flex-basis:100%;font-size:.83rem;color:var(--ink-2)}
+.tipicas a{color:var(--brand);font-weight:600}
+
 /* ---------- respuesta inmediata del paso 1 ---------- */
+.cuota{background:var(--brand-soft);border-radius:11px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.cuota .k{font-size:.85rem;font-weight:650;color:var(--ink-2)}
+.cuota .v{font-family:var(--ff-display);font-weight:600;color:var(--brand);font-size:clamp(2.1rem,6vw,2.7rem);
+  line-height:1.05;letter-spacing:.005em;font-variant-numeric:tabular-nums}
+.cuota .p{color:var(--ink-2);min-height:1.55em}
 .resumen{
   display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;
   background:var(--inset);border-radius:11px;padding:14px 16px;font-size:1rem;
 }
 .resumen b{font-family:var(--ff-num);font-weight:700;font-size:1.12rem}
 .cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:560px){ .cifras{grid-template-columns:1fr} }
 .cifra{background:var(--inset);border-radius:11px;padding:13px 15px;display:flex;flex-direction:column;gap:2px}
 .cifra .k{font-size:.79rem;font-weight:650;color:var(--ink-2);display:flex;align-items:center;gap:6px}
 .cifra .v{font-family:var(--ff-num);font-variant-numeric:tabular-nums;font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
 .cifra .p{font-size:.76rem;color:var(--ink-3)}
+@media (max-width:560px){
+  .cifras{grid-template-columns:1fr;gap:8px}
+  .cifra{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .cifra .v{grid-column:2;grid-row:1/3;font-size:1.15rem}
+}
 .cifra.alerta{background:var(--warn-soft)}
 .cifra.alerta .k{color:var(--warn)}
 
@@ -429,7 +473,7 @@ input[type=month]:focus,select:focus{outline:none;border-color:var(--brand);
 .delta{display:flex;align-items:baseline;gap:10px}
 .delta .k{font-size:.85rem;color:var(--ink-2);font-weight:650}
 .delta .v{margin-left:auto;font-family:var(--ff-num);font-variant-numeric:tabular-nums;font-weight:700;font-size:.98rem}
-.delta .v small{font-weight:600;color:var(--serie-b);font-size:.8em;margin-left:6px}
+.delta .v small{font-weight:600;color:var(--brand);font-size:.8em;margin-left:6px}
 .antes{color:var(--ink-3);font-weight:600;font-size:.86em}
 .flecha{color:var(--ink-3)}
 
@@ -496,6 +540,14 @@ input[type=month]:focus,select:focus{outline:none;border-color:var(--brand);
 .atajo-ia .flecha{margin-left:auto;color:var(--brand);font-weight:700;font-size:1.15rem}
 @media (max-width:520px){ .atajo-ia .flecha{display:none} .atajo-ia{padding:13px 15px;gap:11px} }
 
+/* ---------- las guías ---------- */
+.guias h2{font-size:1.05rem;margin:0 0 6px;color:var(--ink-2);font-weight:650}
+.guias ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.guias li{border-top:1px solid var(--rule)}
+.guias a{display:block;padding:12px 0;color:var(--ink);text-decoration:none;font-size:.95rem}
+.guias a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){ .guias ul{grid-template-columns:1fr} }
+
 /* ---------- los créditos guardados ---------- */
 .guardados{display:flex;flex-direction:column;gap:10px}
 .guardado{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;
@@ -508,7 +560,7 @@ input[type=month]:focus,select:focus{outline:none;border-color:var(--brand);
 .guardado .ir{font-size:.85rem;color:var(--brand);font-weight:650;margin-top:4px}
 
 /* ---------- cuando el servidor no contesta ---------- */
-body.sin-red .resumen{background:var(--warn-soft)}
+body.sin-red .cuota{background:var(--warn-soft)}
 body.sin-red .cifras .v{opacity:.45}
 
 /* ---------- barra flotante ---------- */
@@ -601,7 +653,7 @@ thead th{
   padding:11px 13px;border-bottom:1px solid var(--rule-2);white-space:nowrap;
 }
 thead th:first-child{text-align:left}
-thead th span{display:block;font-weight:500;font-size:.9em;opacity:.72;text-transform:none}
+thead th span{display:block;font-weight:500;font-size:.98em;text-transform:none}
 tbody td{padding:8px 13px;text-align:right;border-bottom:1px solid var(--rule);
   font-family:var(--ff-num);font-variant-numeric:tabular-nums;white-space:nowrap}
 tbody td:first-child{text-align:left;color:var(--ink-3)}
@@ -614,8 +666,8 @@ td.extra{color:var(--brand);font-weight:700}
 /* ---------- comparador ---------- */
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp)}
 @media (max-width:820px){ .vs{grid-template-columns:1fr} }
-.cmp-table td.win{color:var(--serie-b);font-weight:700}
-.cmp-table td.lose{color:var(--serie-a)}
+.cmp-table td.win{color:var(--brand);font-weight:700}
+.cmp-table td.lose{color:color-mix(in srgb, var(--serie-a) 90%, var(--ink))}
 .cmp-table tbody td:first-child{font-family:var(--ff-ui);color:var(--ink-2);font-weight:650}
 .veredicto{padding:16px 18px;background:var(--brand-soft);border-radius:11px;font-size:1rem;line-height:1.5}
 .veredicto b{font-family:var(--ff-num)}
@@ -639,38 +691,36 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
 <div class="wrap">
 
   <header class="topbar">
-    <div class="t">
-      <div class="marca">
-        <svg viewBox="0 0 258 102" width="86" height="34" aria-hidden="true" fill="none">
-          <path d="M78,6 C52,6 41,13 41,32 L41,40 C41,47 31,51 8,51 C31,51 41,55 41,62 L41,70 C41,89 52,96 78,96"
-                stroke="var(--brand)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="118" y="76" font-family="var(--ff-display), Georgia, serif" font-weight="600"
-                font-size="76" fill="var(--brand)" text-anchor="middle">S/</text>
-          <path d="M180,6 C206,6 217,13 217,32 L217,40 C217,47 227,51 250,51 C227,51 217,55 217,62 L217,70 C217,89 206,96 180,96"
-                stroke="var(--brand)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="nombre">Geek<em> Financiero</em></span>
-      </div>
-      <h1>¿Cuánto te ahorras si amortizas tu crédito?</h1>
-      <p class="lede" style="margin-top:8px">Pon los datos de tu crédito, dinos cuánto puedes amortizar y mira —en soles y en meses— qué pasa.</p>
+    <div class="marca">
+      <svg viewBox="0 0 258 102" width="86" height="34" aria-hidden="true" fill="none">
+        <path d="M78,6 C52,6 41,13 41,32 L41,40 C41,47 31,51 8,51 C31,51 41,55 41,62 L41,70 C41,89 52,96 78,96"
+              stroke="var(--brand)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="118" y="76" font-family="var(--ff-display), Georgia, serif" font-weight="600"
+              font-size="76" fill="var(--brand)" text-anchor="middle">S/</text>
+        <path d="M180,6 C206,6 217,13 217,32 L217,40 C217,47 227,51 250,51 C227,51 217,55 217,62 L217,70 C217,89 206,96 180,96"
+              stroke="var(--brand)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nombre">Geek<em> Financiero</em></span>
     </div>
     <div class="tools no-print">
-      <div class="seg" role="radiogroup" aria-label="Moneda">
-        <label><input type="radio" name="moneda" value="S/" checked><span>S/</span></label>
-        <label><input type="radio" name="moneda" value="$"><span>$</span></label>
-      </div>
       <span class="cuenta"><span class="correo" id="mi-correo" hidden></span>
         <button type="button" id="btn-entrar">Entrar</button></span>
-      <button type="button" id="btn-print">Imprimir</button>
-      <button type="button" id="btn-theme" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+      <button type="button" class="ancho" data-hace="imprimir">Imprimir</button>
+      <button type="button" class="ancho" data-hace="tema" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+    </div>
+    <div class="t">
+      <h1>¿Cuánto te ahorras si amortizas tu crédito?</h1>
+      <p class="lede">Pon los datos de tu crédito, dinos cuánto puedes amortizar y mira —en soles y en meses— qué pasa.</p>
     </div>
   </header>
 
-  <div class="seg herramientas no-print" role="group" aria-label="Herramientas" style="align-self:flex-start">
+  <div class="aviso-cuenta" id="aviso-pago" role="status" hidden></div>
+
+  <div class="seg herramientas no-print" role="group" aria-label="Herramientas">
     <label><input type="radio" name="vista" value="sim" checked><span>Mi crédito</span></label>
-    <label><input type="radio" name="vista" value="cmp"><span>Comparar dos créditos</span></label>
-    <a href="/deudas.html">Varias deudas <i>gratis</i></a>
-    <a href="/asistente.html">El asesor <i>suscripción</i></a>
+    <label><input type="radio" name="vista" value="cmp"><span>Comparar<span class="largo"> créditos</span></span> <i>suscripción</i></label>
+    <a href="/deudas.html"><span class="largo">Varias deudas</span><span class="corto">Deudas</span> <i>gratis</i></a>
+    <a href="/asistente.html"><span class="largo">El asesor</span><span class="corto">Asesor</span> <i>suscripción</i></a>
   </div>
 
   <!-- ============ SIMULADOR ============ -->
@@ -682,14 +732,18 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
         <span class="n">1</span>
         <div class="t">
           <h2>¿Cómo es tu crédito?</h2>
-          <p class="lede">Estos son los cuatro datos que aparecen en tu contrato o en la hoja resumen del banco.</p>
+          <p class="lede">Tres datos que salen en tu contrato o en la hoja resumen del banco.</p>
+        </div>
+        <div class="seg moneda no-print" role="radiogroup" aria-label="Moneda">
+          <label><input type="radio" name="moneda" value="S/" checked><span>S/</span></label>
+          <label><input type="radio" name="moneda" value="$"><span>$</span></label>
         </div>
       </header>
       <div class="body">
 
         <div class="seg no-print" role="radiogroup" aria-label="Cómo ingresar el monto" style="align-self:flex-start">
-          <label><input type="radio" name="entrada" value="monto" checked><span>Ya sé cuánto me prestan</span></label>
-          <label><input type="radio" name="entrada" value="bien"><span>Sé el precio del auto o la casa</span></label>
+          <label><input type="radio" name="entrada" value="monto" checked><span class="largo">Ya sé cuánto me prestan</span><span class="corto">Sé cuánto me prestan</span></label>
+          <label><input type="radio" name="entrada" value="bien"><span class="largo">Sé el precio del auto o la casa</span><span class="corto">Sé el precio</span></label>
         </div>
 
         <div id="grp-bien" class="grid c3" hidden>
@@ -717,8 +771,12 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
 
         <div class="grid c3">
           <div class="field" id="fld-monto">
-            <label for="f-monto">¿Cuánto te prestan?</label>
-            <div class="inputwrap has-pre"><span class="affix pre cur">S/</span><input type="number" id="f-monto" value="100000" min="0" step="500" inputmode="decimal"></div>
+            <div class="rotulo"><label for="f-monto">¿Cuánto te prestan?</label><span class="hint" id="hint-monto"></span></div>
+            <div class="inputwrap has-pre"><span class="affix pre cur">S/</span><input type="number" id="f-monto" value="100000" min="0" step="500" inputmode="decimal" aria-describedby="hint-monto"></div>
+          </div>
+          <div class="field">
+            <div class="rotulo"><label for="f-plazo">¿En cuántos meses?</label><span class="hint" id="hint-plazo">5 años</span></div>
+            <div class="inputwrap has-post wide"><input type="number" id="f-plazo" aria-describedby="hint-plazo" value="60" min="1" max="600" step="1" inputmode="numeric"><span class="affix post">meses</span></div>
           </div>
           <div class="field">
             <label for="f-tea">Tasa anual (TEA)
@@ -727,12 +785,45 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
             <div class="inputwrap has-post"><input type="number" id="f-tea" value="12" min="0" max="200" step="0.1" inputmode="decimal"><span class="affix post">%</span></div>
             <p class="nota" id="nota-tea" hidden><b>Tasa Efectiva Anual:</b> el precio del dinero prestado, por año. Con 12 % TEA, cada S/ 100 que debes te cuesta S/ 12 al año. Es el número grande que sale en la publicidad — pero no es todo lo que pagas.</p>
           </div>
-          <div class="field">
-            <label for="f-plazo">¿En cuántos meses?</label>
-            <div class="inputwrap has-post wide"><input type="number" id="f-plazo" value="60" min="1" max="600" step="1" inputmode="numeric"><span class="affix post">meses</span></div>
-            <span class="hint" id="hint-plazo">5 años</span>
+        </div>
+
+        <div class="tipicas no-print" id="tipicas">
+          <span class="k" id="tipicas-k">¿No sabes tu tasa? Pon la típica de:</span>
+          <div class="chips" role="group" aria-labelledby="tipicas-k">
+            <button type="button" data-tipo="tarjeta" aria-pressed="false" disabled>Tarjeta</button>
+            <button type="button" data-tipo="personal" aria-pressed="false" disabled>Personal</button>
+            <button type="button" data-tipo="vehicular" aria-pressed="false" disabled>Auto</button>
+            <button type="button" data-tipo="hipotecario" aria-pressed="false" disabled>Casa</button>
+          </div>
+          <p class="hint" id="tipicas-nota" hidden>Según la SBS, la mitad de las entidades cobra menos que esto y la otra mitad, más. <a href="/tasas-de-interes-peru/">Mira cuánto cobra la tuya</a></p>
+        </div>
+
+        <div class="cuota" aria-live="polite">
+          <span class="k">Tu cuota sería</span>
+          <span class="v" id="o-cuota">—</span>
+          <span class="p" id="o-cuota-nota">al mes</span>
+        </div>
+
+        <div class="cifras">
+          <div class="cifra">
+            <span class="k">En total vas a pagar</span>
+            <span class="v" id="o-total">—</span>
+            <span class="p" id="o-total-nota"></span>
+          </div>
+          <div class="cifra">
+            <span class="k">De eso, intereses</span>
+            <span class="v" id="o-int">—</span>
+            <span class="p" id="o-int-pct"></span>
+          </div>
+          <div class="cifra" id="tile-tcea">
+            <span class="k">Tu costo real (TCEA)
+              <button type="button" class="ayuda" data-nota="nota-tcea" aria-expanded="false" aria-label="Qué es la TCEA">?</button>
+            </span>
+            <span class="v" id="o-tcea">—</span>
+            <span class="p" id="o-tcea-gap"></span>
           </div>
         </div>
+        <p class="nota" id="nota-tcea" hidden><b>Tasa de Costo Efectivo Anual:</b> la TEA más el desgravamen, los portes y las comisiones. Es lo que de verdad te cuesta el crédito. <b>Es la única cifra con la que debes comparar dos bancos</b> — y en Perú están obligados a dártela por escrito.</p>
 
         <details class="especial">
           <summary>Lo que el banco te suma encima — desgravamen, portes, seguros, comisión</summary>
@@ -777,7 +868,7 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
             <div class="grid c3">
               <div class="field">
                 <label for="f-inicio">¿Cuándo pagas la primera cuota?</label>
-                <input type="month" id="f-inicio" value="2026-09">
+                <input type="month" id="f-inicio">
                 <span class="hint">Para ponerle fecha real a cada cuota.</span>
               </div>
               <div class="field">
@@ -803,7 +894,7 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
                 <div class="inputwrap has-pre"><span class="affix pre cur">S/</span><input type="number" id="f-balon" value="0" min="0" step="500" inputmode="decimal"></div>
                 <span class="hint">Típica en crédito vehicular.</span>
               </div>
-              <div class="field" style="grid-column:span 2">
+              <div class="field doble">
                 <label class="switchfila">
                   <span class="switch"><input type="checkbox" id="f-doble"></span>
                   <span><b>Doble cuota en julio y diciembre</b><br><span style="color:var(--ink-3);font-size:.85rem">14 cuotas al año, atadas a tus gratificaciones.</span></span>
@@ -815,29 +906,6 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
             </div>
           </div>
         </details>
-
-        <div class="resumen" id="resumen-credito"></div>
-
-        <div class="cifras">
-          <div class="cifra">
-            <span class="k">En total vas a pagar</span>
-            <span class="v" id="o-total">—</span>
-            <span class="p" id="o-total-nota"></span>
-          </div>
-          <div class="cifra">
-            <span class="k">De eso, intereses</span>
-            <span class="v" id="o-int">—</span>
-            <span class="p" id="o-int-pct"></span>
-          </div>
-          <div class="cifra" id="tile-tcea">
-            <span class="k">Tu costo real (TCEA)
-              <button type="button" class="ayuda" data-nota="nota-tcea" aria-expanded="false" aria-label="Qué es la TCEA">?</button>
-            </span>
-            <span class="v" id="o-tcea">—</span>
-            <span class="p" id="o-tcea-gap"></span>
-          </div>
-        </div>
-        <p class="nota" id="nota-tcea" hidden><b>Tasa de Costo Efectivo Anual:</b> la TEA más el desgravamen, los portes y las comisiones. Es lo que de verdad te cuesta el crédito. <b>Es la única cifra con la que debes comparar dos bancos</b> — y en Perú están obligados a dártela por escrito.</p>
       </div>
     </section>
 
@@ -1137,8 +1205,12 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
 
   <!-- ============ COMPARADOR ============ -->
   <div id="view-cmp" hidden style="display:flex;flex-direction:column;gap:var(--sp)">
-    <div>
+    <div class="cmp-cab">
       <h2 style="font-size:clamp(1.5rem,3.4vw,2rem)">Dos ofertas, lado a lado</h2>
+      <div class="seg moneda premium no-print" role="radiogroup" aria-label="Moneda" hidden>
+        <label><input type="radio" name="moneda-cmp" value="S/" checked><span>S/</span></label>
+        <label><input type="radio" name="moneda-cmp" value="$"><span>$</span></label>
+      </div>
       <p class="lede" style="margin-top:8px">Dos bancos, dos bonos, dos plazos. Llena las dos columnas y mira cuál te cuesta menos <b>de verdad</b>: casi nunca es la de la cuota más baja.</p>
     </div>
     <section class="tarjeta pro" id="muro-cmp" hidden>
@@ -1184,10 +1256,8 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
 
     <a class="atajo-ia" href="/deudas.html">
       <span class="chispa" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none">
-          <path d="M12 3l1.6 4.7L18 9.4l-4.4 1.7L12 16l-1.6-4.9L6 9.4l4.4-1.7L12 3z"
-                fill="currentColor"/>
-          <path d="M18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z" fill="currentColor" opacity=".7"/>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M4 6h16M4 12h11M4 18h6"/>
         </svg>
       </span>
       <span class="txt"><b>¿Tienes más de una deuda?</b>
@@ -1198,10 +1268,8 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
 
     <a class="atajo-ia" href="/asistente.html">
       <span class="chispa" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none">
-          <path d="M12 3l1.6 4.7L18 9.4l-4.4 1.7L12 16l-1.6-4.9L6 9.4l4.4-1.7L12 3z"
-                fill="currentColor"/>
-          <path d="M18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z" fill="currentColor" opacity=".7"/>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
         </svg>
       </span>
       <span class="txt"><b>¿Prefieres contármelo hablando?</b>
@@ -1210,6 +1278,20 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
       <span class="flecha" aria-hidden="true">→</span>
     </a>
   </section>
+
+  <nav class="guias no-print" aria-labelledby="guias-t">
+    <h2 id="guias-t">Guías para entender tu crédito</h2>
+    <ul>
+      <li><a href="/tasas-de-interes-peru/">Qué tasa te está cobrando tu entidad</a></li>
+      <li><a href="/adelanto-de-cuotas-o-pago-a-capital/">Adelanto de cuotas o pago a capital</a></li>
+      <li><a href="/tarjeta-de-credito/">Tarjeta de crédito: por qué esa deuda no baja</a></li>
+      <li><a href="/prestamo-personal/">Préstamo personal: la misma plata a precios muy distintos</a></li>
+      <li><a href="/credito-vehicular/">Crédito vehicular: la cuota del aviso no es el precio</a></li>
+      <li><a href="/credito-hipotecario/">Crédito hipotecario: lo que decide el precio real</a></li>
+      <li><a href="/como-pagar-un-prestamo/">Cómo pagar un préstamo y pagar menos intereses</a></li>
+      <li><a href="/pagar-varias-deudas/">Tengo varias deudas, ¿cuál pago primero?</a></li>
+    </ul>
+  </nav>
 
   <footer class="foot">
     <span>Simulador de créditos · basado en la plantilla de Julio Campos</span>
@@ -1220,6 +1302,10 @@ footer.foot{border-top:1px solid var(--rule);padding-top:18px;font-size:.8rem;co
       <a href="https://geekfinanciero.com/reclamaciones.html" style="color:inherit">Libro de Reclamaciones</a>
       <a href="https://geekfinanciero.com/terminos.html" style="color:inherit">Términos y Condiciones</a>
       <a href="https://geekfinanciero.com/privacidad.html" style="color:inherit">Política de Privacidad</a>
+    </span>
+    <span class="angosto no-print">
+      <button type="button" data-hace="imprimir">Imprimir</button>
+      <button type="button" data-hace="tema">Cambiar tema</button>
     </span>
   </footer>
 
@@ -1371,6 +1457,11 @@ const pct    = (n, d = 2) => nf(n * 100, d) + ' %';
 const plural = (n, s, p) => n === 1 ? `1 ${s}` : `${nf(n, 0)} ${p}`;
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+/** La primera cuota cae el mes que viene. Escrita a mano, esa fecha envejece. */
+const mesQueViene = () => {
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+};
 const mesCorto = f => f ? `${MESES[f.mes - 1]} ${String(f.anio).slice(2)}` : '';
 
 function meses2texto(m) {
@@ -1400,8 +1491,9 @@ function ticks(max, n = 4) {
   const bruto = max / n;
   const mag = Math.pow(10, Math.floor(Math.log10(bruto)));
   const paso = [1, 2, 2.5, 5, 10].map(m => m * mag).find(p => p >= bruto) || 10 * mag;
-  const out = [];
-  for (let v = 0; v <= max + paso * 0.001; v += paso) out.push(v);
+  // La última marca tiene que cubrir el máximo: si se queda corta, la curva sale cortada.
+  const out = [0];
+  while (out[out.length - 1] < max - paso * 0.001) out.push(out.length * paso);
   return out;
 }
 
@@ -1586,7 +1678,8 @@ function leerConfig() {
   const meses = Math.max(1, Math.min(MAX_MESES, Math.round(val('#f-plazo', 60))));
   const modo = document.querySelector('input[name=modo]:checked').value;
 
-  const mIni = ($('#f-inicio').value || '2026-09').split('-');
+  const inicio = $('#f-inicio').value;
+  const [anio, mes] = (/^\d{4}-\d{2}$/.test(inicio) ? inicio : mesQueViene()).split('-').map(Number);
   const gm = Math.max(0, Math.round(val('#f-gracia', 0)));
 
   const base = {
@@ -1596,7 +1689,7 @@ function leerConfig() {
     balon: Math.max(0, val('#f-balon')),
     gracia: gm > 0 ? { meses: gm, tipo: $('#f-gracia-tipo').value } : null,
     dobleCuota: $('#f-doble').checked,
-    inicio: { anio: parseInt(mIni[0], 10) || 2026, mes: parseInt(mIni[1], 10) || 9 },
+    inicio: { anio, mes },
     puntuales: [], mensual: null, compra: null, modo
   };
 
@@ -1671,9 +1764,8 @@ async function recalcular() {
 /** Un aviso honesto en vez de números viejos que ya no corresponden. */
 function avisarSinCuentas() {
   sinRed(true);
-  $('#resumen-credito').innerHTML =
-    '<span>No pudimos calcular: revisa tu conexión. Vuelve a intentarlo en un momento.</span>';
-  ['#o-total', '#o-int', '#o-tcea'].forEach(k => { $(k).textContent = '—'; });
+  $('#o-cuota-nota').textContent = 'No pudimos calcular: revisa tu conexión. Vuelve a intentarlo en un momento.';
+  ['#o-cuota', '#o-total', '#o-int', '#o-tcea'].forEach(k => { $(k).textContent = '—'; });
   ['#o-total-nota', '#o-int-pct', '#o-tcea-gap'].forEach(k => { $(k).textContent = ''; });
   vaciarDePago();
 }
@@ -1684,11 +1776,11 @@ function pintarSimulacion() {
   const { cfg, r } = ultimo, g = r.gratis;
 
   // --- paso 1: lo que ve cualquiera
-  $('#resumen-credito').innerHTML = g.principal > 0
-    ? `<span>Tu cuota sería</span> <b class="num">${money(g.cuota)}</b>
-       <span>al mes durante</span> <b class="num">${meses2texto(g.meses)}</b>` +
-      (g.totalDesg > 0 ? `<span>, más unos ${money(g.desg1)} de desgravamen el primer mes.</span>` : '<span>.</span>')
-    : '<span>Pon cuánto te prestan para empezar.</span>';
+  $('#o-cuota').textContent = g.principal > 0 ? money(g.cuota) : '—';
+  $('#o-cuota-nota').textContent = g.principal > 0
+    ? `al mes durante ${meses2texto(g.meses)}` +
+      (g.totalDesg > 0 ? `, más unos ${money(g.desg1)} de desgravamen el primer mes.` : '.')
+    : 'Pon cuánto te prestan para empezar.';
 
   $('#o-total').textContent = money0(g.desembolso);
   $('#o-total-nota').textContent = g.totalDesg > 0
@@ -1702,6 +1794,9 @@ function pintarSimulacion() {
     ? `${nf(gap * 100, 2)} puntos sobre la tasa que te ofrecieron` : 'igual a la tasa que pusiste';
   $('#tile-tcea').classList.toggle('alerta', isFinite(gap) && gap >= 0.015);
   $('#hint-plazo').textContent = meses2texto(cfg.base.meses);
+  // El campo no separa los miles, y ahí es donde se escapa un cero.
+  const monto = val('#f-monto');
+  $('#hint-monto').textContent = monto >= 1000 ? money0(monto) : '';
 
   // --- paso 3: solo llega si la suscripción está al día
   const pr = r.premium;
@@ -1797,7 +1892,7 @@ function pintarFormsComparador() {
     <section class="tarjeta">
       <header>
         <div class="t" style="flex:1;min-width:0">
-          <span class="eyebrow" style="color:${k ? 'var(--serie-b)' : 'var(--serie-a)'}">Opción ${o.id.toUpperCase()}</span>
+          <span class="eyebrow" style="color:color-mix(in srgb, ${k ? 'var(--serie-b)' : 'var(--serie-a)'} 78%, var(--ink))">Opción ${o.id.toUpperCase()}</span>
           <input type="text" class="cmp-nombre" data-i="${k}" value="${o.nombre}"
                  aria-label="Nombre de la opción ${o.id.toUpperCase()}"
                  style="font-family:var(--ff-display);font-size:1.3rem;font-weight:600;border:none;
@@ -1915,7 +2010,7 @@ function restaurar() {
     const raw = localStorage.getItem(CLAVE);
     if (!raw) return;
     const e = JSON.parse(raw);
-    if (e.moneda) { CUR = e.moneda; const r = document.querySelector(`input[name=moneda][value="${CUR}"]`); if (r) r.checked = true; }
+    if (e.moneda) CUR = e.moneda;
     if (Array.isArray(e.amortizaciones) && e.amortizaciones.length) amortizaciones = e.amortizaciones;
     if (Array.isArray(e.opciones) && e.opciones.length === 2) e.opciones.forEach((o, k) => Object.assign(OPCIONES[k], o));
     Object.entries(e.campos || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
@@ -1925,7 +2020,8 @@ function restaurar() {
 }
 
 function aplicarMoneda() {
-  CUR = document.querySelector('input[name=moneda]:checked').value;
+  // Hay un selector en cada vista y los dos mandan lo mismo.
+  $$('.moneda input').forEach(r => { r.checked = r.value === CUR; });
   $$('.affix.cur').forEach(el => el.textContent = CUR);
 }
 
@@ -2044,7 +2140,38 @@ function refrescarBarra() {
   b.hidden = !(sim && !heroVisible && b.dataset.hay === '1' && esPro());
 }
 
-/** Cada tecla no puede ser una petición: se espera a que la mano pare. */
+/* La tasa es el dato que casi nadie tiene a mano. Las típicas las da el servidor,
+   de los mismos cuadros de la SBS que publica /tasas-de-interes-peru/. Si no
+   llegan, la fila se va y el campo se llena a mano, como siempre. */
+async function traeTipicas() {
+  const { ok, cuerpo } = await api('/api/tasas');
+  if (!ok || !cuerpo || !cuerpo.tipos) { $('#tipicas').hidden = true; return; }
+  $$('#tipicas button').forEach(b => {
+    const t = cuerpo.tipos[b.dataset.tipo];
+    if (!t) { b.hidden = true; return; }
+    b.dataset.tea = t.tea;
+    b.setAttribute('aria-label', `${b.textContent}: poner la tasa típica de ${t.nombre}, ${nf(t.tea)} %`);
+    b.disabled = false;
+    b.addEventListener('click', () => {
+      $('#f-tea').value = t.tea;
+      $('#f-tea').dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+  marcaTipica();
+}
+
+/** Enciende el botón de la tasa que está puesta, si es una de las típicas. */
+function marcaTipica() {
+  const tea = val('#f-tea');
+  let puesta = false;
+  $$('#tipicas button').forEach(b => {
+    const es = +b.dataset.tea === tea;
+    b.setAttribute('aria-pressed', String(es));
+    puesta = puesta || es;
+  });
+  $('#tipicas-nota').hidden = !puesta;
+}
+
 /**
  * Cuando alguien llega desde el asistente, la dirección trae sus datos y el
  * formulario se rellena solo. Se limpia la barra de direcciones después para
@@ -2087,6 +2214,7 @@ function llegaDelAsistente() {
   history.replaceState(null, '', location.pathname);
 }
 
+/** Cada tecla no puede ser una petición: se espera a que la mano pare. */
 function conFreno(fn, ms = 320) {
   let t = null;
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
@@ -2100,8 +2228,8 @@ function redibujar() {
 }
 
 function conectar() {
-  $$('input[name=moneda]').forEach(r => r.addEventListener('change', () => {
-    aplicarMoneda(); pintarAmortizaciones(); recalcularPronto(); compararPronto();
+  $$('.moneda input').forEach(r => r.addEventListener('change', () => {
+    CUR = r.value; aplicarMoneda(); pintarAmortizaciones(); recalcularPronto(); compararPronto();
   }));
 
   $$('input[name=vista]').forEach(r => r.addEventListener('change', () => {
@@ -2161,7 +2289,8 @@ function conectar() {
     pintarAmortizaciones(); recalcular();
   });
   $('#btn-csv').addEventListener('click', csv);
-  $('#btn-print').addEventListener('click', () => window.print());
+  $$('[data-hace=imprimir]').forEach(b => b.addEventListener('click', () => window.print()));
+  $('#f-tea').addEventListener('input', marcaTipica);
   $('#barra-btn').addEventListener('click', () => $('#hero').scrollIntoView({ behavior: 'smooth', block: 'center' }));
   $('#barra-guardar').addEventListener('click', () =>
     $('#tarjeta-guardar').scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -2175,13 +2304,13 @@ function conectar() {
   CAMPOS_ACTA.forEach(k => { const e = $('#' + k); if (e) e.addEventListener('change', guardaActa); });
   $('#pro-cta').addEventListener('click', aLaCaja);
   $('#pro-cta-cmp').addEventListener('click', aLaCaja);
-  $('#btn-theme').addEventListener('click', () => {
+  $$('[data-hace=tema]').forEach(b => b.addEventListener('click', () => {
     const oscuro = document.documentElement.dataset.theme
       ? document.documentElement.dataset.theme === 'dark'
       : matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.dataset.theme = oscuro ? 'light' : 'dark';
     requestAnimationFrame(redibujar);
-  });
+  }));
 
   let pend = null;
   new ResizeObserver(() => {
@@ -2559,7 +2688,7 @@ function pintarMuro() {
       <div class="cupon">
         <div class="field">
           <label for="f-cupon">¿Tienes un cupón?</label>
-          <div class="inputwrap"><input type="text" id="f-cupon" placeholder="LANZAMIENTO" maxlength="24"></div>
+          <div class="inputwrap"><input type="text" id="f-cupon" maxlength="24" autocomplete="off"></div>
         </div>
         <button type="button" id="muro-cupon" class="ghost">Aplicar</button>
       </div>
@@ -2569,9 +2698,10 @@ function pintarMuro() {
           style="background:var(--brand);border-color:var(--brand);color:var(--on-brand)">Suscribirme por S/ ${nf(p.precioFinal)}</button>
       </div>
       <div id="muro-pago-aviso"></div>
-      <p class="card-note" style="font-size:.85rem;color:var(--ink-3)">Pagas con tarjeta, Yape o
-      transferencia a través de Flow. Se renueva solo si vuelves a pagar: no hay cobro automático
-      ni permanencia.</p>
+      <p class="card-note" style="font-size:.85rem;color:var(--ink-3)">Pagas con Yape; con Plin u otra
+      billetera, leyendo un QR; o con PagoEfectivo, desde tu banca móvil, un agente o una bodega. El
+      cobro lo hace Flow. Son 30 días por pago: nada se cobra solo, y si quieres seguir vuelves a
+      pagar.</p>
     </div>`;
   $('#muro-cupon').addEventListener('click', aplicarCupon);
   $('#f-cupon').addEventListener('keydown', e => { if (e.key === 'Enter') aplicarCupon(); });
@@ -2890,6 +3020,34 @@ async function irAGoogle() {
   location.href = u.toString();
 }
 
+/**
+ * La persona acaba de salir de Flow. El servidor ya le preguntó cómo quedó y lo
+ * manda en la dirección: `listo`, `no` o `revisando`. Quien paga nunca estaba al
+ * día (la caja solo sale sin suscripción), así que si ya lo está es que entró.
+ */
+async function vuelveDePagar(como) {
+  const di = (texto, tono) => {
+    const z = $('#aviso-pago');
+    z.className = 'aviso-cuenta ' + tono; z.innerHTML = texto; z.hidden = false;
+  };
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (como === 'no') return di('El pago no se completó. Puedes intentarlo otra vez cuando quieras.', 'mal');
+
+  di(como === 'listo' ? 'Tu pago entró. Estamos abriendo tu suscripción…'
+                      : 'Estamos confirmando tu pago con Flow…', 'ok');
+  for (const espera of [300, 3000, 6000, 12000]) {
+    await new Promise(r => setTimeout(r, espera));
+    await refrescarCuenta();
+    if (esPro()) {
+      return di(`Tu pago entró. Tu suscripción está abierta hasta el <b>${fechaLarga(yo.venceEn)}</b>.`, 'ok');
+    }
+    if (!yo) break;
+  }
+  if (!yo) return di('Entra con tu correo para ver tu suscripción.', 'ok');
+  di('Todavía no nos llega la confirmación de Flow. Si vas a pagar en un agente o una bodega, tu ' +
+     'suscripción se abre sola cuando entre el pago.', 'ok');
+}
+
 function conectarCuenta() {
   $('#btn-entrar').addEventListener('click', () => {
     if (sesion.get()) { sesion.set(null); refrescarCuenta(); }
@@ -2912,11 +3070,8 @@ function conectarCuenta() {
   $('#f-codigo').addEventListener('keydown', e => { if (e.key === 'Enter') confirmarCodigo(); });
   $('#r-correo').addEventListener('keydown', e => { if (e.key === 'Enter') pedirRecuperar(); });
 
-  if (new URLSearchParams(location.search).get('pago') === 'listo') {
-    // Flow avisa al servidor por su cuenta, y eso puede tardar unos segundos
-    setTimeout(refrescarCuenta, 2500);
-    setTimeout(refrescarCuenta, 7000);
-  }
+  const pago = new URLSearchParams(location.search).get('pago');
+  if (pago) vuelveDePagar(pago);
   if (recogeSesionDeLaUrl()) {
     // llegó del correo: se le avisa que ya entró
     setTimeout(() => {
@@ -2927,6 +3082,7 @@ function conectarCuenta() {
   refrescarCuenta();
 }
 
+$('#f-inicio').value = mesQueViene();
 restaurar();
 restauraActa();
 llegaDelAsistente();
@@ -2937,6 +3093,7 @@ conectar();
 $('#grp-bien').hidden = document.querySelector('input[name=entrada]:checked').value !== 'bien';
 $('#fld-monto').hidden = !$('#grp-bien').hidden;
 recalcular();
+traeTipicas();
 compararAhora();
 aplicarPremium();
 $('#view-cmp').hidden = document.querySelector('input[name=vista]:checked').value === 'sim';

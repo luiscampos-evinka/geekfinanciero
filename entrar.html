@@ -20,7 +20,7 @@
   .puntos::after{content:'';animation:p 1.2s steps(4,end) infinite}
   @keyframes p{0%{content:''}25%{content:'·'}50%{content:'· ·'}75%{content:'· · ·'}}
   .mal{background:var(--brand-soft);border-radius:12px;padding:18px 20px;text-align:left}
-  a.boton{display:inline-block;margin-top:8px;background:var(--brand);color:#fff;text-decoration:none;
+  a.boton{display:inline-block;margin-top:8px;background:var(--brand);color:var(--on-brand,#fff);text-decoration:none;
     font-weight:650;font-size:.9rem;padding:10px 18px;border-radius:9px}
   @media (prefers-reduced-motion:reduce){.puntos::after{animation:none;content:'…'}}
 </style>

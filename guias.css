@@ -20,7 +20,7 @@ table.tasas tr.mediana td{font-weight:700;color:var(--ink)}
 .cta{margin:48px 0 10px;background:var(--brand-soft);border-radius:14px;padding:24px 26px}
 .cta h2{margin:0 0 8px;font-size:1.15rem}
 .cta p{color:var(--ink)}
-.cta a.boton{display:inline-block;margin-top:8px;background:var(--brand);color:#fff;
+.cta a.boton{display:inline-block;margin-top:8px;background:var(--brand);color:var(--on-brand,#fff);
   text-decoration:none;font-weight:650;padding:11px 20px;border-radius:10px}
 .siguientes{display:grid;gap:12px;margin:26px 0 10px}
 .siguientes a{display:block;background:var(--surface);border:1px solid var(--rule);

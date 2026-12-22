@@ -154,7 +154,7 @@ function pinta(r) {
             <ul>
               <li>El plan mes a mes: a cuál echarle el extra y cuándo cambia de objetivo</li>
               <li>La carta para ventanilla, con las palabras exactas de la Ley 28587</li>
-              <li>Aviso cuando llegue la grati o el CTS, con cuánto adelantarías</li>
+              <li>Aviso cuando llegue la grati o el CTS, con cuánto te ahorrarías</li>
               <li>Guardar tus deudas y ver cómo bajan de verdad</li>
             </ul>
             <a class="boton" href="/#suscribirme">Ver la suscripción</a>
