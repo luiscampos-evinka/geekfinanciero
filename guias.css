@@ -1,4 +1,5 @@
 /* Estilos de las guías. Los colores y la tipografía salen de legal.css. */
+h2{line-height:1.25}
 .entradilla{font-size:1.06rem;line-height:1.7;color:var(--ink-2);margin:0 0 30px}
 .clave{background:var(--brand-soft);border-radius:11px;padding:14px 17px;
   font-size:.94rem;line-height:1.6;margin:18px 0}
@@ -9,6 +10,7 @@ table.tasas th,table.tasas td{padding:9px 12px;border-bottom:1px solid var(--rul
   text-align:left}
 table.tasas th{font-size:.76rem;color:var(--ink-3);text-transform:uppercase;
   letter-spacing:.04em;white-space:nowrap}
+table.tasas thead th:nth-child(2){text-align:right}
 table.tasas td.n{font-family:var(--ff-num);font-variant-numeric:tabular-nums;
   text-align:right;font-weight:650;color:var(--ink);white-space:nowrap}
 table.tasas td.cuadro{color:var(--ink-3);font-size:.84rem;white-space:nowrap}
@@ -61,6 +63,10 @@ table.frente small{display:block;font-family:var(--ff-ui);font-size:.76rem;font-
   .caso{padding:18px 16px;column-gap:10px}
   .caso .cuota b{font-size:1.35rem}
   .caso a.boton{justify-self:stretch;text-align:center}
+  table.tasas{min-width:0}
+  table.tasas th,table.tasas td{padding:9px 6px}
+  table.tasas th{font-size:.7rem;letter-spacing:.02em}
+  table.tasas td.cuadro{font-size:.76rem}
   table.frente th,table.frente td{padding:9px 5px}
   table.frente thead th{font-size:.7rem;letter-spacing:.02em}
   table.frente td.n{font-size:.84rem}
